@@ -10,7 +10,7 @@ Classifying skin disease from clinical photos with 59 handcrafted colour and tex
 |---|---|---|---|---|---|
 | ExtraTrees (200 trees, class_weight=balanced) | 1.0 | 0.3767 ± 0.0083 | **0.3736** | **0.3351** | **0.3644** |
 
-CV is 5-fold StratifiedKFold cross-validation on the training set only. Seven other models (XGBoost, RandomForest balanced regularised, RandomForest default, SVM RBF C=1, kNN k=5, MLP, LogisticRegression) were tried in the screening run; their published scores are in `results_summary.csv`. The final notebook keeps only ExtraTrees, the best honest model. No model reached 90% on the held-out test, so the honest fallback applies: the best model is kept and the shortfall is reported plainly instead of forced.
+CV is 5-fold StratifiedKFold cross-validation on the training set only. Seven other models (XGBoost, RandomForest balanced regularised, RandomForest default, SVM RBF C=1, kNN k=5, MLP, LogisticRegression) were tried in the screening run; their screening-run scores are in `results_summary.csv` (see REPORT.md §5.2/§5.4 — they are not published-run measurements). The final notebook keeps only ExtraTrees, the best honest model. No model reached 90% on the held-out test, so the honest fallback applies: the best model is kept and the shortfall is reported plainly instead of forced.
 
 ## Final prediction demo
 
@@ -35,7 +35,7 @@ The listed train/test split leaks: 545 test images are exact copies of train ima
 ## What is in this repo
 
 - `60-skin-disease-original.ipynb` — the full notebook: 33 code cells, 0 markdown cells, fully executed. Inventory and counts, file-size and dimension checks, readability checks, the md5 duplicate and label-conflict audit, colour/texture EDA, the readiness check, 59-feature extraction, model training with cross-validation, the class-weight fix, learning curve, confusion analysis, and the final 3-sample prediction demo. Its code is identical to the published notebook; its stored outputs are the local verification run's.
-- `results_summary.csv` — all eight tried models from the published run: train accuracy, CV mean ± std, test accuracy, macro-F1 and weighted-F1. The kept model's row is the published run's own measurement; the other seven rows are the screening run's values carried into the published file by the notebook's summary writer (see REPORT.md §5.2).
+- `results_summary.csv` — all eight tried models: train accuracy, CV mean ± std, test accuracy, macro-F1 and weighted-F1. The kept model's row is the published run's own measurement; the other seven rows are the screening run's values carried into the published file by the notebook's summary writer (see REPORT.md §5.2).
 - `REPORT.md` — the full report: gap, innovation, methodology, dataset, results with tables and graphs, validation, prediction demo, future plan, references, reproducibility.
 - `figures/` — the eleven figures from the local run: images per class, aspect-ratio distribution, one sample image per class, mean RGB by class, excess-red index by class, brightness distribution, feature correlation, learning curve, confusion matrix, feature importance, and per-class F1 vs test support.
 
