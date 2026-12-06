@@ -57,6 +57,8 @@ Inventory and counts → file-size and dimension checks → readability check �
 
 **Figures and stored outputs are the local run's.** The staged notebook's stored text outputs are the local verification run's transcript (test 0.3741, CV 0.3718 ± 0.0096, demo 2 of 3). The published run's transcript shows test 0.3736, CV 0.3767 ± 0.0083, demo 0 of 3. The eleven figures in `figures/` are the local run's plots. The model numbers in this report are the published run's; local-run numbers appear only where explicitly labelled as such.
 
+**Quality-gate print edited after the local run (cell 31).** The notebook source for the quality-gate cell now prints "the published deep nets reach 83–97%", but the stored output from the local run still prints "81–94%" — the source was edited after execution without a re-run, so source and stored output disagree on that literature range. This report uses 83–97%, which matches the cited deep-learning results in Section 11 (82.86% to 97.30%); the stored 81–94% is the stale earlier draft. No measured number is affected.
+
 ### 5.3 Features
 
 59 features per image: 18 RGB statistics (f0–f17: channel means and spreads), 6 HSV statistics (f18–f23), 6 LAB statistics (f24–f29), 5 colour ratios (f30–f34: excess red, red/green, red/blue, brightness, saturation proxy), 4 grey statistics (f35–f38), 10 LBP texture features (f39–f48), 8 HOG shape features (f49–f56), and 2 Sobel edge features (f57–f58). Every image is resized to 96×96 before feature extraction (texture sampled at 64×64). The feature matrix has 17,826 rows and 0 missing values. The scaler is fitted on the training set only.
@@ -301,7 +303,7 @@ CV accuracy rises steadily with training size (0.2575 → 0.3564) while train ac
 Both rows below are the local verification run's values (published test 0.3736 vs local 0.3741 for the balanced row).
 
 | Setup | Train | CV | Test | Macro-F1 |
-|---|---|---|---|---|
+|---|---|---|---|
 | ExtraTrees, no class weights | 1.0000 | 0.3740 | 0.3691 | 0.3216 |
 | ExtraTrees, class_weight balanced | 1.0000 | 0.3718 | 0.3741 | 0.3370 |
 
@@ -351,7 +353,7 @@ Demo: published run **0 of 3 correct**; local verification run 2 of 3 correct (t
 
 ## 10. Future Plan
 
-1. Fix the hardcoded summary rows (notebook cells 23 and 32): build the summary table and the 90%-verdict prints from the run's own computed variables (`te_acc`, `cv_scores.mean()`, `te_f1`, `te_f1w`) instead of literals, and re-run so the printed values are always the run's own. This is the fix for the defect disclosed in Section 5.2.
+1. Fix the hardcoded summary rows (notebook cells 23 and 32): build the summary table and the 90%-verdict prints from the run's own computed variables (`te_acc`, `cv_scores.mean()`, `te_f1`, `te_f1w`) instead of literals, and re-run so the printed values are always the run's own. Re-run after any source edit as well, so the stored quality-gate output (cell 31) matches its source — the source now says the deep nets reach 83–97% while the stored output says 81–94% (Section 5.2). This is the fix for the defect disclosed in Section 5.2.
 2. A fine-tuned convolutional network comparator trained on the same clean split (14,445 / 3,381), to put the classical-vs-deep gap (0.3736 vs 83–97%) on identical footing — including a run without the 545 leaked test copies, to measure how much of the published deep scores the leak explains.
 3. Expert relabelling of the 476 cross-class conflict contents — the highest-value step; it raises the label ceiling for every model, including the published deep ones.
 4. More training images for the smallest classes (Hair Loss Photos 152 clean train images, Urticaria Hives 208, Poison Ivy 254) and targeted features for the weakest classes (Cellulitis F1 0.123, Acne 0.138 on the local run).
