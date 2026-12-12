@@ -46,3 +46,9 @@ The dataset files stay OUT of the repo: 1.85 GB of images, far over the 25 MB we
 ## How to run
 
 Open the notebook and run all cells. It needs the dataset in `download/dataset/` (see above) and the usual scientific Python stack (numpy, pandas, scikit-learn, matplotlib, Pillow, scikit-image). The published run took 30 minutes 26 seconds, most of it the duplicate hashing and the feature extraction. Expected headline: ExtraTrees test accuracy 0.3736 (n = 3,381), CV 0.3767 ± 0.0083, macro-F1 0.3351, demo 0 of 3.
+
+---
+
+**Author:** Muhammad Zain Mushtaq — AI/ML Engineer & Data Scientist, Multan, Pakistan
+
+**Portfolio:** [zainmushtaq9.github.io](https://zainmushtaq9.github.io/) · **Project page:** [Skin Disease Classification](https://zainmushtaq9.github.io/projects/skin-disease-classification.html) · **LinkedIn:** [Muhammad Zain Mushtaq](https://www.linkedin.com/in/muhammad-zain-mushtaq-ab54871b2)
